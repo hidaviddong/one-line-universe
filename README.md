@@ -1,5 +1,7 @@
 # 一行宇宙 · One Line Universe
 
+[打开观测站](https://universe.daviddong.me/) · [备用地址](https://one-line-universe.hidaviddong.workers.dev/) · [读取当前步数](https://universe.daviddong.me/api/status) · [下载存档](https://universe.daviddong.me/api/checkpoint)
+
 在一个没有边界的球面上，给一种场加一点初始扰动，然后只观察。实验的问题是：固定的局域规律能产生哪些长寿结构？这里没有预设生物、计算机、编程语言、奖励或进度表。波纹和色斑本身不能作为生命或智能的证据。没有证据表明这个有限模型会自发产生人类或 AI。
 
 ## 一行里的世界
@@ -54,7 +56,7 @@ npx cf auth login
 npm run deploy
 ```
 
-部署脚本调用官方 cf deploy。部署自己的副本前检查账号和 Worker 名称。现有实例请保留原 Worker、类和对象名称。不要在生产实例上重新生成初值。研究分支可以使用 npm run compile 组装 Wasm，再用 npm run seal 生成几何、初值和模型标识。
+部署脚本调用官方 cf deploy。部署自己的副本前请检查账号、修改 Worker 名称，并在 cloudflare.config.ts 中删除 domains 或替换成自己的空闲子域名。现有实例请保留原 Worker、类和对象名称。不要在生产实例上重新生成初值。研究分支可以使用 npm run compile 组装 Wasm，再用 npm run seal 生成几何、初值和模型标识。
 
 ## 保存和接续
 
