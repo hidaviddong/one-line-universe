@@ -1,7 +1,7 @@
 // Read-only end-to-end check. Compare two independent clients, then a full-precision save.
 import assert from 'node:assert/strict'
 import {parse,advance} from './record.mjs'
-import {SIZE,COUNT,STEPS} from '../src/advance.mjs'
+import {COUNT,STEPS} from '../src/advance.mjs'
 const base=new URL(process.argv[2]||'http://127.0.0.1:8791')
 async function read(){
   const r=await fetch(new URL('/api/checkpoint',base),{signal:AbortSignal.timeout(15000)})
@@ -24,7 +24,7 @@ try{
         try{
           const [born,tick]=new Float64Array(data,0,2)
           assert.equal(born,before.born)
-          assert.equal(data.byteLength,16+COUNT*4)
+          assert.equal(data.byteLength,16+COUNT*16)
           const buf=Buffer.from(data)
           frames[i].set(tick,buf)
           if(frames[1-i].has(tick)){
@@ -41,7 +41,7 @@ const after=await read()
 assert.equal(after.born,before.born)
 assert.ok(after.tick>=common&&common>=before.tick+STEPS)
 const state=advance(before.state,common-before.tick)
-const expected=Float32Array.from(new Float64Array(state,SIZE/2))
+const expected=Float32Array.from(new Float64Array(state))
 assert.ok(Buffer.from(expected.buffer).equals(frames[0].get(common).subarray(16)))
 assert.ok(Buffer.from(advance(state,after.tick-common)).equals(Buffer.from(after.state)))
 console.log('Two matching observers and exact replay',before.tick,'→',common,'→',after.tick)

@@ -1,0 +1,1 @@
+export default p=>p.map(([x,y,z,t])=>{let n=1,X=x,Y=y,Z=z,r,w;for(let[a,b,c,u]of p){a-=x;b-=y;c-=z;r=(a*a+b*b+c*c)**.5;w=1-3*r;if(r&&w>0)n+=w,w*=.02*(Math.cos(t-u)-2*w)/r,X+=w*a,Y+=w*b,Z+=w*c}r=Math.hypot(X,Y,Z);return[X/r,Y/r,Z/r,(t+.09/n)%(2*Math.PI)]})
