@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.cloudflare/
+.cf/
+dist/
+.env*
+.dev.vars*
+*.log
+*.checkpoint
+src/recovery.bin
+__pycache__/
+.DS_Store

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05090f">
+<title>一行宇宙 · One Line Universe</title>
+<meta name="description" content="观测一颗独立演化的球面。全世界共享同一条时间线。">
+<link rel="icon" href="/orbit.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/observe.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <div class="brand"><img src="/orbit.svg" alt="" width="38" height="38"><div><h1>一行宇宙</h1><span>ONE LINE UNIVERSE</span></div></div>
+  <nav><button id="open">演化法则</button>
+    <a href="https://github.com/hidaviddong/one-line-universe" target="_blank" rel="noopener" aria-label="GitHub 源码"><svg viewBox="0 0 24 24"><path d="M8 21v-3c-3 .8-4-.8-4.5-2M16 21v-3c0-1-.2-1.6-1-2.2 3-.4 5-1.5 5-5.4 0-1.1-.4-2.2-1.2-3 .3-.9.4-2.1-.1-3.4-1.2 0-2.5.6-3.6 1.3a13 13 0 0 0-6.2 0C7.8 4.6 6.5 4 5.3 4c-.5 1.3-.4 2.5-.1 3.4C4.4 8.2 4 9.3 4 10.4c0 3.9 2 5 5 5.4-.8.6-1 1.2-1 2.2"/></svg><span>GitHub</span></a>
+  </nav>
+</header>
+<main>
+  <section class="clock" aria-label="时间">
+    <div id="link" role="status">连接中</div>
+    <div class="tag">演化步数</div><strong id="tick">—</strong>
+    <div class="small">诞生于 <span id="born">—</span></div>
+  </section>
+  <div class="viewport">
+    <div class="halo"></div>
+    <canvas width="720" height="720" id="world" aria-label="球面场观测，可拖动或用方向键旋转" tabindex="0"></canvas>
+    <div id="spinner" role="status">等待初次观测</div>
+    <div class="aim" hidden></div>
+  </div>
+  <section class="ruler" aria-label="色标">
+    <div class="tag">场值 φ</div><div class="gradient"></div><div class="scale"><span id="low">—</span><span id="high">—</span></div>
+    <div class="sample"><span>视野中心</span><b id="center">—</b></div>
+    <div class="small" id="geo">—</div>
+  </section>
+</main>
+<footer>
+  <div class="hint">拖动旋转 · 双指或滚轮缩放</div>
+  <div class="controls">
+    <button aria-pressed="false" id="grid" aria-label="经纬网"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></svg>经纬网</button>
+    <button aria-label="缩小" id="out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button aria-label="放大" id="in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="reset" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.8 9A8 8 0 1 1 5 16"/></svg>复位</button>
+  </div>
+  <a class="download" href="/api/checkpoint" download aria-label="下载存档"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载存档</a>
+</footer>
+<dialog id="about">
+  <form method="dialog"><button aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+  <div class="tag">ONE LINE UNIVERSE</div><h2>一行演化法则</h2>
+  <p>半径为 12 的球面上，只有一种连续变化的场。初始时刻有微弱的随机扰动，之后再无外部输入。波前速度会随局部场值改变。</p>
+  <pre><code id="eq">U(p, q, g)</code></pre>
+  <p>上面的一行 Python 描述数学规则。p 和 q 是相邻两帧，g 是球面的几何数据。服务器实际执行等价的 667 字节 Wasm 数值实现。两者的浮点舍入略有差异，以 Wasm 的轨迹为准。</p>
+  <p>服务器每 5 秒推进 20 步，所有访客共享同一个世界。网页只显示服务器发来的样本。颜色范围随每次观测调整，超出色标的部分使用端点色。改变视角不会改变演化。</p>
+  <div class="facts"><span>最高波速 c <b>1</b></span><span>频率 ω <b>1</b></span><span>耦合 κ <b>0.4</b></span><span>步长 <b>0.04</b></span></div>
+  <a href="https://github.com/hidaviddong/one-line-universe" target="_blank" rel="noopener">查看完整源码与复算方法</a>
+</dialog>
+</body></html>

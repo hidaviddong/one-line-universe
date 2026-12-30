@@ -1,0 +1,22 @@
+{
+  "devDependencies": {
+    "cf": "1.4.0",
+    "miniflare": "5.20261208.1",
+    "wabt": "1.0.39",
+    "wrangler": "4.173.1"
+  },
+  "type": "module",
+  "name": "one-line-universe",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "check": "cf deploy --dry-run",
+    "test": "node --test test/*.test.mjs",
+    "compile": "wat2wasm src/law.wat -o src/law.wasm",
+    "seal": "node tools/seal.mjs",
+    "verify": "node tools/verify.mjs",
+    "restore": "node tools/restore.mjs",
+    "observe": "node tools/observe.mjs"
+  }
+}
